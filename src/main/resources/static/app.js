@@ -7,6 +7,11 @@ const libroEl = document.querySelector('.himnario-libro');
 const listaContenidoEl = document.getElementById('lista-contenido');
 const tituloEl = document.getElementById('contenido-titulo');
 const letraEl = document.getElementById('contenido-letra');
+
+const autorEl = document.createElement('p');
+autorEl.className = 'contenido-autor';
+document.getElementById('visor-contenido').insertBefore(autorEl, letraEl);
+
 const tabHimnos = document.getElementById('tab-himnos');
 const tabCoros = document.getElementById('tab-coros');
 
@@ -47,12 +52,14 @@ async function cargarIndice(tipo) {
 
 function mostrarContenido(item) {
     tituloEl.textContent = `${item.numero} - ${item.titulo}`;
+    
+    autorEl.textContent = item.autor || ''; 
     letraEl.textContent = item.letra;
-    libroEl.classList.add('mostrando-visor'); // Añade la clase para mostrar el visor
+    libroEl.classList.add('mostrando-visor');
 }
 
 function mostrarIndice() {
-    libroEl.classList.remove('mostrando-visor'); // Quita la clase para volver al índice
+    libroEl.classList.remove('mostrando-visor');
 }
 
 document.addEventListener('DOMContentLoaded', () => {

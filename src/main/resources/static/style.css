@@ -153,4 +153,12 @@ body, html {
     .mostrando-visor .panel-visor {
         display: block;
     }
+    .contenido-autor {
+    font-style: italic;
+    text-align: right;
+    color: #555;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+}
 }
