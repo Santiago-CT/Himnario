@@ -95,7 +95,6 @@ body, html {
 .btn-volver {
     display: none;
     background: none;
-    border: 1px solid #c5b593;
     padding: 10px 15px;
     border-radius: 5px;
     cursor: pointer;
@@ -123,6 +122,17 @@ body, html {
 .btn-volver {
     border: 1px solid #0056b3;
     color: #0056b3;
+}
+
+.contenido-autor {
+    font-style: italic;
+    text-align: right;
+    color: #555;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 @media (max-width: 768px) {
@@ -153,12 +163,4 @@ body, html {
     .mostrando-visor .panel-visor {
         display: block;
     }
-    .contenido-autor {
-    font-style: italic;
-    text-align: right;
-    color: #555;
-    margin-top: -10px;
-    margin-bottom: 20px;
-    font-size: 0.9em;
-}
 }
