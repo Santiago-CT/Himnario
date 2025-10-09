@@ -1,171 +1,344 @@
-body, html {
-    font-family: 'Georgia', serif;
-    background-color: #f5f2e8;
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    overflow: hidden;
+/* ==================== VARIABLES CSS ==================== */
+:root {
+  /* Colores */
+  --color-fondo-principal: #f5f2e8;
+  --color-fondo-panel: #ffffff;
+  --color-fondo-visor: #faf8f0;
+  --color-fondo-hover: #f0ebe0;
+  --color-fondo-header: #f8f9fa;
+  --color-borde: #d1c9b7;
+  --color-borde-suave: #eeeeee;
+  --color-texto-principal: #333333;
+  --color-texto-secundario: #444444;
+  --color-texto-terciario: #555555;
+  --color-texto-inactivo: #777777;
+  --color-acento: #0056b3;
+  
+  /* Espaciado */
+  --espaciado-xs: 10px;
+  --espaciado-sm: 15px;
+  --espaciado-md: 20px;
+  --espaciado-lg: 30px;
+  
+  /* Tipografía */
+  --fuente-principal: 'Georgia', serif;
+  --tamaño-texto-base: 1em;
+  --tamaño-texto-grande: 1.1em;
+  --tamaño-texto-titulo: 2em;
+  --tamaño-texto-pequeño: 0.9em;
+  --altura-linea-base: 1.7;
+  
+  /* Dimensiones */
+  --ancho-panel-indice: 380px;
+  --max-ancho-logo: 100px;
+  
+  /* Sombras */
+  --sombra-panel: 5px 0 15px rgba(0, 0, 0, 0.1);
+  
+  /* Transiciones */
+  --transicion-rapida: 0.2s ease;
+  --transicion-media: 0.3s ease;
 }
 
+/* ==================== ESTILOS BASE ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo-principal);
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== CONTENEDOR PRINCIPAL ==================== */
 .himnario-libro {
-    display: flex;
-    height: 100vh;
+  display: flex;
+  height: 100vh;
 }
 
+/* ==================== PANEL DE ÍNDICE ==================== */
 .panel-indice {
-    width: 380px;
-    background-color: #ffffff;
-    border-right: 1px solid #d1c9b7;
-    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
+  width: var(--ancho-panel-indice);
+  background-color: var(--color-fondo-panel);
+  border-right: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-panel);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
 
 .panel-indice h1 {
-    text-align: center;
-    color: #333;
-    font-weight: normal;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 20px;
-    margin: 20px 0 10px 0;
+  text-align: center;
+  color: var(--color-texto-principal);
+  font-weight: normal;
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--color-borde-suave);
+  padding-bottom: var(--espaciado-md);
+  margin: var(--espaciado-md) 0 var(--espaciado-xs) 0;
 }
 
-.tabs {
-    display: flex;
-    padding: 0 20px;
-    border-bottom: 1px solid #eee;
-}
-
-.tab-link {
-    flex-grow: 1;
-    padding: 15px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    font-size: 1em;
-    font-family: inherit;
-    color: #777;
-    border-bottom: 3px solid transparent;
-}
-
-.lista-indice {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    overflow-y: auto;
-}
-
-.lista-indice li {
-    padding: 15px 20px;
-    cursor: pointer;
-    border-bottom: 1px solid #eee;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.lista-indice li:hover {
-    background-color: #f0ebe0;
-}
-
-.panel-visor {
-    flex-grow: 1;
-    padding: 20px 30px;
-    overflow-y: auto;
-    background-color: #faf8f0;
-}
-
-#contenido-titulo {
-    font-size: 2em;
-    color: #333;
-    margin-top: 20px;
-    border-bottom: 1px solid #d1c9b7;
-    padding-bottom: 15px;
-}
-
-#contenido-letra {
-    font-size: 1.1em;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    font-family: inherit;
-    color: #444;
-}
-
-.btn-volver {
-    display: none;
-    background: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.9em;
-    margin-bottom: 20px;
-}
-
+/* ==================== HEADER CON LOGO ==================== */
 .header-logo {
-    text-align: center;
-    padding: 20px;
-    background-color: #f8f9fa;
+  text-align: center;
+  padding: var(--espaciado-md);
+  background-color: var(--color-fondo-header);
+  border-bottom: 1px solid var(--color-borde-suave);
 }
 
 .header-logo img {
-    max-width: 100px;
-    height: auto;
+  max-width: var(--max-ancho-logo);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ==================== PESTAÑAS ==================== */
+.tabs {
+  display: flex;
+  padding: 0 var(--espaciado-md);
+  border-bottom: 1px solid var(--color-borde-suave);
+  background-color: var(--color-fondo-panel);
+}
+
+.tab-link {
+  flex: 1;
+  padding: var(--espaciado-sm);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: var(--tamaño-texto-base);
+  font-family: inherit;
+  color: var(--color-texto-inactivo);
+  border-bottom: 3px solid transparent;
+  transition: all var(--transicion-rapida);
+  text-align: center;
+}
+
+.tab-link:hover {
+  color: var(--color-acento);
+  background-color: var(--color-fondo-hover);
 }
 
 .tab-link.active {
-    color: #0056b3;
-    border-bottom: 3px solid #0056b3;
+  color: var(--color-acento);
+  border-bottom-color: var(--color-acento);
+  font-weight: 500;
 }
 
-.btn-volver {
-    border: 1px solid #0056b3;
-    color: #0056b3;
+.tab-link:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
+}
+
+/* ==================== LISTA DE ÍNDICE ==================== */
+.lista-indice {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.lista-indice li {
+  padding: var(--espaciado-sm) var(--espaciado-md);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-borde-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--transicion-rapida);
+  color: var(--color-texto-principal);
+}
+
+.lista-indice li:hover {
+  background-color: var(--color-fondo-hover);
+}
+
+.lista-indice li:active {
+  background-color: var(--color-borde);
+}
+
+.lista-indice li:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
+}
+
+/* ==================== PANEL VISOR ==================== */
+.panel-visor {
+  flex: 1;
+  padding: var(--espaciado-md) var(--espaciado-lg);
+  overflow-y: auto;
+  background-color: var(--color-fondo-visor);
+}
+
+#contenido-titulo {
+  font-size: var(--tamaño-texto-titulo);
+  color: var(--color-texto-principal);
+  margin-top: var(--espaciado-md);
+  border-bottom: 1px solid var(--color-borde);
+  padding-bottom: var(--espaciado-sm);
+  margin-bottom: var(--espaciado-md);
+  line-height: 1.3;
 }
 
 .contenido-autor {
-    font-style: italic;
-    text-align: right;
-    color: #555;
-    margin-top: -10px;
-    margin-bottom: 20px;
-    font-size: 0.9em;
-    
-    /* --- INICIA LA CORRECCIÓN ROBUSTA --- */
-    max-width: 100%;
-    word-break: break-all;
-    overflow-wrap: break-word;
-    hyphens: auto;
-    /* --- TERMINA LA CORRECCIÓN ROBUSTA --- */
+  font-style: italic;
+  text-align: right;
+  color: var(--color-texto-terciario);
+  margin-top: calc(var(--espaciado-xs) * -1);
+  margin-bottom: var(--espaciado-md);
+  font-size: var(--tamaño-texto-pequeño);
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
+#contenido-letra {
+  font-size: var(--tamaño-texto-grande);
+  line-height: var(--altura-linea-base);
+  white-space: pre-wrap;
+  font-family: inherit;
+  color: var(--color-texto-secundario);
+  margin-bottom: var(--espaciado-lg);
+}
+
+/* ==================== BOTÓN VOLVER ==================== */
+.btn-volver {
+  display: none;
+  background: none;
+  padding: var(--espaciado-xs) var(--espaciado-sm);
+  border: 1px solid var(--color-acento);
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tamaño-texto-pequeño);
+  margin-bottom: var(--espaciado-md);
+  color: var(--color-acento);
+  transition: all var(--transicion-rapida);
+}
+
+.btn-volver:hover {
+  background-color: var(--color-acento);
+  color: white;
+}
+
+.btn-volver:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ==================== SCROLLBAR PERSONALIZADO ==================== */
+.lista-indice::-webkit-scrollbar,
+.panel-visor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista-indice::-webkit-scrollbar-track,
+.panel-visor::-webkit-scrollbar-track {
+  background: var(--color-borde-suave);
+}
+
+.lista-indice::-webkit-scrollbar-thumb,
+.panel-visor::-webkit-scrollbar-thumb {
+  background: var(--color-borde);
+  border-radius: 4px;
+}
+
+.lista-indice::-webkit-scrollbar-thumb:hover,
+.panel-visor::-webkit-scrollbar-thumb:hover {
+  background: var(--color-texto-inactivo);
+}
+
+/* ==================== RESPONSIVE - MÓVILES ==================== */
 @media (max-width: 768px) {
-    .himnario-libro {
-        flex-direction: column;
-        overflow: hidden;
-    }
+  :root {
+    --espaciado-md: 15px;
+    --espaciado-lg: 20px;
+  }
+  
+  .himnario-libro {
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  .panel-indice,
+  .panel-visor {
+    width: 100%;
+    height: 100%;
+    border-right: none;
+    box-shadow: none;
+  }
+  
+  .panel-visor {
+    display: none;
+  }
+  
+  .btn-volver {
+    display: block;
+  }
+  
+  .mostrando-visor .panel-indice {
+    display: none;
+  }
+  
+  .mostrando-visor .panel-visor {
+    display: block;
+  }
+  
+  #contenido-titulo {
+    font-size: 1.5em;
+  }
+  
+  #contenido-letra {
+    font-size: 1em;
+  }
+}
 
-    .panel-indice, .panel-visor {
-        width: 100%;
-        height: 100%;
-        border-right: none;
-        box-shadow: none;
-    }
-    
-    .panel-visor {
-        display: none;
-    }
+/* ==================== RESPONSIVE - TABLETS ==================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --ancho-panel-indice: 300px;
+  }
+}
 
-    .btn-volver {
-        display: block;
-    }
+/* ==================== ESTADOS DE CARGA/VACÍO ==================== */
+.contenido-vacio {
+  text-align: center;
+  color: var(--color-texto-inactivo);
+  padding: var(--espaciado-lg);
+  font-style: italic;
+}
 
-    .mostrando-visor .panel-indice {
-        display: none;
-    }
+/* ==================== ACCESIBILIDAD ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
-    .mostrando-visor .panel-visor {
-        display: block;
-    }
+/* Modo de alto contraste */
+@media (prefers-contrast: high) {
+  :root {
+    --color-borde: #000000;
+    --color-texto-principal: #000000;
+    --color-acento: #0000ff;
+  }
+
+}
+.panel-visor {
+    touch-action: pan-y;
 }
