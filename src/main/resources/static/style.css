@@ -131,8 +131,13 @@ body, html {
     margin-top: -10px;
     margin-bottom: 20px;
     font-size: 0.9em;
+    
+    /* --- INICIA LA CORRECCIÓN ROBUSTA --- */
+    max-width: 100%;
+    word-break: break-all;
     overflow-wrap: break-word;
-    word-break: break-word;
+    hyphens: auto;
+    /* --- TERMINA LA CORRECCIÓN ROBUSTA --- */
 }
 
 @media (max-width: 768px) {
