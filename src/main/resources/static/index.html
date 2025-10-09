@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himnario Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="himnario-libro">
+        <aside class="panel-indice">
+            <div class="header-logo">
+                <img src="logo.jpeg" alt="Logo Iglesia Trinitaria">
+            </div>
+            <h1>Índice</h1>
+            <div class="tabs">
+                <button id="tab-himnos" class="tab-link active" onclick="cargarIndice('himnos')">Himnos</button>
+                <button id="tab-coros" class="tab-link" onclick="cargarIndice('coros')">Coros</button>
+            </div>
+            <ul id="lista-contenido" class="lista-indice">
+            </ul>
+        </aside>
+
+        <main class="panel-visor">
+            <button class="btn-volver" onclick="mostrarIndice()">&#8592; Volver al Índice</button>
+
+            <div id="visor-contenido">
+                <h2 id="contenido-titulo">Bienvenido</h2>
+                <pre id="contenido-letra">Selecciona un himno o coro del índice para comenzar.</pre>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
