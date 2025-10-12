@@ -1,11 +1,13 @@
 package com.example.himnario.service;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import com.example.himnario.model.Himno;
 import com.example.himnario.model.TipoContenido;
 import com.example.himnario.repository.HimnoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import java.util.List;
 
 @Service
 public class HimnoService {
@@ -17,13 +19,17 @@ public class HimnoService {
         this.himnoRepository = himnoRepository;
     }
 
-
-
     public List<Himno> obtenerHimnos() {
         return himnoRepository.findByTipoOrderByNumeroAsc(TipoContenido.HIMNO);
     }
 
     public List<Himno> obtenerCoros() {
         return himnoRepository.findByTipoOrderByNumeroAsc(TipoContenido.CORO);
+    }
+    
+    // --- MÉTODO DE BÚSQUEDA AJUSTADO ---
+    public List<Himno> buscar(String termino) {
+        // Llama al nuevo método del repositorio
+        return himnoRepository.buscarPorTermino(termino);
     }
 }
