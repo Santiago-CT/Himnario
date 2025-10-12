@@ -51,6 +51,7 @@ async function cargarIndice(tipo) {
             if (!response.ok) throw new Error('Error al cargar los datos');
             datosCacheados[tipo] = await response.json();
         } catch (error) {
+            console.error('Fallo al cargar índice:', error);
             actualizarListaResultados([], 'Error al conectar con el servidor.');
             return;
         }
@@ -60,7 +61,7 @@ async function cargarIndice(tipo) {
 
 function actualizarListaResultados(lista, mensajeVacio = 'No hay contenido disponible.') {
     listaContenidoEl.innerHTML = '';
-    if (lista.length === 0) {
+    if (!lista || lista.length === 0) {
         listaContenidoEl.innerHTML = `<li>${mensajeVacio}</li>`;
         return;
     }
@@ -92,6 +93,7 @@ function mostrarIndice() {
 
 function mostrarSiguiente() {
     const listaActual = estadoActual.busquedaActiva ? datosCacheados.busqueda : datosCacheados[estadoActual.tipo];
+    if (!listaActual) return;
     if (estadoActual.indice < listaActual.length - 1) {
         const nuevoIndice = estadoActual.indice + 1;
         const siguienteItem = listaActual[nuevoIndice];
@@ -101,6 +103,7 @@ function mostrarSiguiente() {
 
 function mostrarAnterior() {
     const listaActual = estadoActual.busquedaActiva ? datosCacheados.busqueda : datosCacheados[estadoActual.tipo];
+    if (!listaActual) return;
     if (estadoActual.indice > 0) {
         const nuevoIndice = estadoActual.indice - 1;
         const anteriorItem = listaActual[nuevoIndice];
@@ -123,7 +126,7 @@ panelVisor.addEventListener('touchend', e => {
     manejarGesto();
 }, { passive: true });
 
-// --- Lógica de Búsqueda (Mejorada) ---
+// --- Lógica de Búsqueda (Corregida y más robusta) ---
 campoBusqueda.addEventListener('input', (e) => {
     clearTimeout(searchTimeout);
     const termino = e.target.value.trim();
@@ -132,16 +135,24 @@ campoBusqueda.addEventListener('input', (e) => {
         searchTimeout = setTimeout(async () => {
             estadoActual.busquedaActiva = true;
             try {
+                console.log(`Buscando término: "${termino}"`);
                 const response = await fetch(`/api/contenido/buscar?termino=${encodeURIComponent(termino)}`);
+                
+                if (!response.ok) {
+                    throw new Error(`Error del servidor: ${response.status}`);
+                }
+                
                 datosCacheados.busqueda = await response.json();
+                console.log('Resultados encontrados:', datosCacheados.busqueda.length);
                 actualizarListaResultados(datosCacheados.busqueda, 'No se encontraron resultados.');
             } catch (error) {
+                console.error("Error en la búsqueda:", error);
                 actualizarListaResultados([], 'Error en la búsqueda.');
             }
-        }, 300); // Espera 300ms antes de buscar
+        }, 300);
     } else {
         if (estadoActual.busquedaActiva) {
-            cargarIndice(ultimoTabActivo); // Restaura usando la última pestaña activa
+            cargarIndice(ultimoTabActivo);
         }
     }
 });
