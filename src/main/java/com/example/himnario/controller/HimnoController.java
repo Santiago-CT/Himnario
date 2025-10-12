@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.himnario.model.Himno;
@@ -29,5 +30,10 @@ public class HimnoController {
     @GetMapping("/coros")
     public List<Himno> getCoros() {
         return himnoService.obtenerCoros();
+    }
+
+    @GetMapping("/buscar")
+    public List<Himno> buscarContenido(@RequestParam String termino) {
+        return himnoService.buscar(termino);
     }
 }
