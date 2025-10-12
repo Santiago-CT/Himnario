@@ -3,17 +3,15 @@ const datosCacheados = {
     coros: null
 };
 
-// --- INICIO: NUEVAS VARIABLES ---
-// Para guardar el estado actual de lo que se está viendo
 let estadoActual = {
-    tipo: 'himnos', // 'himnos' o 'coros'
-    indice: -1      // El índice del himno/coro en la lista actual
+    tipo: 'himnos',
+    indice: -1,
+    busquedaActiva: false
 };
 
-// Para detectar el gesto de deslizar
 let touchStartX = 0;
 let touchEndX = 0;
-// --- FIN: NUEVAS VARIABLES ---
+let tamanoLetra = 1.1; // Tamaño inicial de la letra en 'em'
 
 const libroEl = document.querySelector('.himnario-libro');
 const listaContenidoEl = document.getElementById('lista-contenido');
@@ -26,8 +24,13 @@ document.getElementById('visor-contenido').insertBefore(autorEl, letraEl);
 const tabHimnos = document.getElementById('tab-himnos');
 const tabCoros = document.getElementById('tab-coros');
 const panelVisor = document.querySelector('.panel-visor');
+const campoBusqueda = document.getElementById('campo-busqueda');
+const btnAumentar = document.getElementById('btn-aumentar');
+const btnReducir = document.getElementById('btn-reducir');
 
 async function cargarIndice(tipo) {
+    estadoActual.busquedaActiva = false;
+    campoBusqueda.value = '';
     document.querySelectorAll('.tab-link').forEach(tab => tab.classList.remove('active'));
     if (tipo === 'himnos') {
         tabHimnos.classList.add('active');
@@ -35,7 +38,7 @@ async function cargarIndice(tipo) {
         tabCoros.classList.add('active');
     }
     
-    estadoActual.tipo = tipo; // Actualizamos el tipo de contenido activo
+    estadoActual.tipo = tipo;
 
     if (!datosCacheados[tipo]) {
         try {
@@ -43,34 +46,35 @@ async function cargarIndice(tipo) {
             if (!response.ok) throw new Error('Error al cargar los datos');
             datosCacheados[tipo] = await response.json();
         } catch (error) {
-            listaContenidoEl.innerHTML = `<li>Error al conectar con el servidor.</li>`;
+            actualizarListaResultados([], 'Error al conectar con el servidor.');
             return;
         }
     }
+    actualizarListaResultados(datosCacheados[tipo]);
+}
 
-    const datos = datosCacheados[tipo];
+function actualizarListaResultados(lista, mensajeVacio = 'No hay contenido disponible.') {
     listaContenidoEl.innerHTML = '';
-    
-    if (datos.length === 0) {
-        listaContenidoEl.innerHTML = `<li>No hay contenido disponible.</li>`;
+    if (lista.length === 0) {
+        listaContenidoEl.innerHTML = `<li>${mensajeVacio}</li>`;
         return;
     }
 
-    datos.forEach((item, index) => { // Añadimos 'index' para saber la posición
+    lista.forEach((item, index) => {
         const li = document.createElement('li');
-        li.textContent = `${item.numero}. ${item.titulo}`;
-        // CAMBIO: Ahora pasamos el índice y el tipo al hacer clic
-        li.onclick = () => mostrarContenido(item, index, tipo);
+        const tipoLabel = estadoActual.busquedaActiva ? ` (${item.tipo === 'HIMNO' ? 'H' : 'C'})` : '';
+        li.textContent = `${item.numero}. ${item.titulo}${tipoLabel}`;
+        li.onclick = () => mostrarContenido(item, index, item.tipo.toLowerCase() + 's');
         listaContenidoEl.appendChild(li);
     });
 }
+
 
 function mostrarContenido(item, index, tipo) {
     tituloEl.textContent = `${item.numero} - ${item.titulo}`;
     autorEl.textContent = item.autor || '';
     letraEl.textContent = item.letra;
     
-    // CAMBIO: Guardamos el estado actual
     estadoActual.indice = index;
     estadoActual.tipo = tipo;
     
@@ -81,40 +85,30 @@ function mostrarIndice() {
     libroEl.classList.remove('mostrando-visor');
 }
 
-
-// --- INICIO: NUEVAS FUNCIONES DE NAVEGACIÓN ---
 function mostrarSiguiente() {
-    const listaActual = datosCacheados[estadoActual.tipo];
+    const listaActual = estadoActual.busquedaActiva ? datosCacheados.busqueda : datosCacheados[estadoActual.tipo];
     if (estadoActual.indice < listaActual.length - 1) {
         const nuevoIndice = estadoActual.indice + 1;
         const siguienteItem = listaActual[nuevoIndice];
-        mostrarContenido(siguienteItem, nuevoIndice, estadoActual.tipo);
+        mostrarContenido(siguienteItem, nuevoIndice, siguienteItem.tipo.toLowerCase() + 's');
     }
 }
 
 function mostrarAnterior() {
-    const listaActual = datosCacheados[estadoActual.tipo];
+    const listaActual = estadoActual.busquedaActiva ? datosCacheados.busqueda : datosCacheados[estadoActual.tipo];
     if (estadoActual.indice > 0) {
         const nuevoIndice = estadoActual.indice - 1;
         const anteriorItem = listaActual[nuevoIndice];
-        mostrarContenido(anteriorItem, nuevoIndice, estadoActual.tipo);
+        mostrarContenido(anteriorItem, nuevoIndice, anteriorItem.tipo.toLowerCase() + 's');
     }
 }
 
 function manejarGesto() {
     const diferencia = touchStartX - touchEndX;
-    // Un umbral de 50px para considerar un swipe
-    if (diferencia > 50) {
-        // Deslizar hacia la izquierda -> mostrar siguiente
-        mostrarSiguiente();
-    }
-    if (diferencia < -50) {
-        // Deslizar hacia la derecha -> mostrar anterior
-        mostrarAnterior();
-    }
+    if (diferencia > 50) mostrarSiguiente();
+    if (diferencia < -50) mostrarAnterior();
 }
 
-// Eventos para detectar el toque en el panel visor
 panelVisor.addEventListener('touchstart', e => {
     touchStartX = e.changedTouches[0].screenX;
 }, { passive: true });
@@ -123,9 +117,49 @@ panelVisor.addEventListener('touchend', e => {
     touchEndX = e.changedTouches[0].screenX;
     manejarGesto();
 }, { passive: true });
-// --- FIN: NUEVAS FUNCIONES DE NAVEGACIÓN ---
+
+// --- Lógica de Búsqueda ---
+campoBusqueda.addEventListener('input', async (e) => {
+    const termino = e.target.value.trim();
+    if (termino.length > 2) {
+        estadoActual.busquedaActiva = true;
+        try {
+            const response = await fetch(`/api/contenido/buscar?termino=${encodeURIComponent(termino)}`);
+            datosCacheados.busqueda = await response.json();
+            actualizarListaResultados(datosCacheados.busqueda, 'No se encontraron resultados.');
+        } catch (error) {
+            actualizarListaResultados([], 'Error en la búsqueda.');
+        }
+    } else {
+        if(estadoActual.busquedaActiva) {
+            cargarIndice(estadoActual.tipo);
+        }
+    }
+});
+
+// --- Lógica de Tamaño de Letra ---
+function actualizarTamanoLetra() {
+    letraEl.style.fontSize = `${tamanoLetra}em`;
+    autorEl.style.fontSize = `${tamanoLetra * 0.8}em`; // El autor también cambia
+}
+
+btnAumentar.addEventListener('click', () => {
+    if (tamanoLetra < 2.5) { // Un límite para no hacerlo gigante
+        tamanoLetra += 0.1;
+        actualizarTamanoLetra();
+    }
+});
+
+btnReducir.addEventListener('click', () => {
+    if (tamanoLetra > 0.7) { // Un límite para no hacerlo muy pequeño
+        tamanoLetra -= 0.1;
+        actualizarTamanoLetra();
+    }
+});
 
 
 document.addEventListener('DOMContentLoaded', () => {
+    actualizarTamanoLetra();
     cargarIndice('himnos');
 });
+

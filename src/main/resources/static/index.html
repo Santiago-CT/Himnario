@@ -10,9 +10,14 @@
     <div class="himnario-libro">
         <aside class="panel-indice">
             <div class="header-logo">
-                <img src="logo.jpeg" alt="Logo Iglesia Trinitaria">
+                <img src="logo.png" alt="Logo Iglesia Trinitaria">
             </div>
-            <h1>Índice</h1>
+            
+            <!-- NUEVO CAMPO DE BÚSQUEDA -->
+            <div class="zona-busqueda">
+                <input type="search" id="campo-busqueda" placeholder="Buscar por título o letra...">
+            </div>
+
             <div class="tabs">
                 <button id="tab-himnos" class="tab-link active" onclick="cargarIndice('himnos')">Himnos</button>
                 <button id="tab-coros" class="tab-link" onclick="cargarIndice('coros')">Coros</button>
@@ -23,6 +28,13 @@
 
         <main class="panel-visor">
             <button class="btn-volver" onclick="mostrarIndice()">&#8592; Volver al Índice</button>
+            
+           
+            <div class="controles-letra">
+                <span>Tamaño:</span>
+                <button id="btn-reducir" title="Reducir tamaño de letra">-</button>
+                <button id="btn-aumentar" title="Aumentar tamaño de letra">+</button>
+            </div>
 
             <div id="visor-contenido">
                 <h2 id="contenido-titulo">Bienvenido</h2>

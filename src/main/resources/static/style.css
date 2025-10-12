@@ -342,3 +342,40 @@ html {
 .panel-visor {
     touch-action: pan-y;
 }
+.zona-busqueda {
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+#campo-busqueda {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* --- Estilos para Controles de Letra --- */
+.controles-letra {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.controles-letra button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.controles-letra button:hover {
+    background-color: #f0f0f0;
+}
