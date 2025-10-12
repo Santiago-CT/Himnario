@@ -1,6 +1,7 @@
 const datosCacheados = {
     himnos: null,
-    coros: null
+    coros: null,
+    busqueda: null
 };
 
 let estadoActual = {
@@ -9,9 +10,12 @@ let estadoActual = {
     busquedaActiva: false
 };
 
+// Variable para recordar la última pestaña activa (Himnos o Coros)
+let ultimoTabActivo = 'himnos';
 let touchStartX = 0;
 let touchEndX = 0;
-let tamanoLetra = 1.1; // Tamaño inicial de la letra en 'em'
+let tamanoLetra = 1.1;
+let searchTimeout;
 
 const libroEl = document.querySelector('.himnario-libro');
 const listaContenidoEl = document.getElementById('lista-contenido');
@@ -30,6 +34,7 @@ const btnReducir = document.getElementById('btn-reducir');
 
 async function cargarIndice(tipo) {
     estadoActual.busquedaActiva = false;
+    ultimoTabActivo = tipo; // Guardamos la pestaña activa
     campoBusqueda.value = '';
     document.querySelectorAll('.tab-link').forEach(tab => tab.classList.remove('active'));
     if (tipo === 'himnos') {
@@ -118,21 +123,25 @@ panelVisor.addEventListener('touchend', e => {
     manejarGesto();
 }, { passive: true });
 
-// --- Lógica de Búsqueda ---
-campoBusqueda.addEventListener('input', async (e) => {
+// --- Lógica de Búsqueda (Mejorada) ---
+campoBusqueda.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
     const termino = e.target.value.trim();
+
     if (termino.length > 2) {
-        estadoActual.busquedaActiva = true;
-        try {
-            const response = await fetch(`/api/contenido/buscar?termino=${encodeURIComponent(termino)}`);
-            datosCacheados.busqueda = await response.json();
-            actualizarListaResultados(datosCacheados.busqueda, 'No se encontraron resultados.');
-        } catch (error) {
-            actualizarListaResultados([], 'Error en la búsqueda.');
-        }
+        searchTimeout = setTimeout(async () => {
+            estadoActual.busquedaActiva = true;
+            try {
+                const response = await fetch(`/api/contenido/buscar?termino=${encodeURIComponent(termino)}`);
+                datosCacheados.busqueda = await response.json();
+                actualizarListaResultados(datosCacheados.busqueda, 'No se encontraron resultados.');
+            } catch (error) {
+                actualizarListaResultados([], 'Error en la búsqueda.');
+            }
+        }, 300); // Espera 300ms antes de buscar
     } else {
-        if(estadoActual.busquedaActiva) {
-            cargarIndice(estadoActual.tipo);
+        if (estadoActual.busquedaActiva) {
+            cargarIndice(ultimoTabActivo); // Restaura usando la última pestaña activa
         }
     }
 });
@@ -140,23 +149,22 @@ campoBusqueda.addEventListener('input', async (e) => {
 // --- Lógica de Tamaño de Letra ---
 function actualizarTamanoLetra() {
     letraEl.style.fontSize = `${tamanoLetra}em`;
-    autorEl.style.fontSize = `${tamanoLetra * 0.8}em`; // El autor también cambia
+    autorEl.style.fontSize = `${tamanoLetra * 0.8}em`;
 }
 
 btnAumentar.addEventListener('click', () => {
-    if (tamanoLetra < 2.5) { // Un límite para no hacerlo gigante
+    if (tamanoLetra < 2.5) {
         tamanoLetra += 0.1;
         actualizarTamanoLetra();
     }
 });
 
 btnReducir.addEventListener('click', () => {
-    if (tamanoLetra > 0.7) { // Un límite para no hacerlo muy pequeño
+    if (tamanoLetra > 0.7) {
         tamanoLetra -= 0.1;
         actualizarTamanoLetra();
     }
 });
-
 
 document.addEventListener('DOMContentLoaded', () => {
     actualizarTamanoLetra();
