@@ -36,4 +36,24 @@ public class HimnoController {
     public List<Himno> buscarContenido(@RequestParam String termino) {
         return himnoService.buscar(termino);
     }
+
+    @GetMapping("/buscar/numero")
+    public List<Himno> buscarPorNumero(@RequestParam int numero) {
+        return himnoService.buscarPorNumero(numero);
+    }
+
+    @GetMapping("/buscar/titulo")
+    public List<Himno> buscarPorTitulo(@RequestParam String titulo) {
+        return himnoService.buscarPorTitulo(titulo);
+    }
+
+    @GetMapping("/buscar/letra")
+    public List<Himno> buscarPorLetra(@RequestParam String letra) {
+        return himnoService.buscarPorLetra(letra);
+    }
+
+    @GetMapping("/buscar/tipo")
+    public List<Himno> buscarPorTipo(@RequestParam com.example.himnario.model.TipoContenido tipo) {
+        return himnoService.buscarPorTipo(tipo);
+    }
 }

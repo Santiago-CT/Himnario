@@ -32,4 +32,20 @@ public class HimnoService {
         // Llama al nuevo método del repositorio
         return himnoRepository.buscarPorTermino(termino);
     }
+
+    public List<Himno> buscarPorNumero(int numero) {
+        return himnoRepository.findByNumero(numero);
+    }
+
+    public List<Himno> buscarPorTitulo(String titulo) {
+        return himnoRepository.findByTituloContainingIgnoreCase(titulo);
+    }
+
+    public List<Himno> buscarPorLetra(String letra) {
+        return himnoRepository.findByLetraContainingIgnoreCase(letra);
+    }
+
+    public List<Himno> buscarPorTipo(TipoContenido tipo) {
+        return himnoRepository.findByTipo(tipo);
+    }
 }
