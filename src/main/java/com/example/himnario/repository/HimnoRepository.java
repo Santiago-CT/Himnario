@@ -11,6 +11,14 @@ import com.example.himnario.model.TipoContenido;
 
 public interface HimnoRepository extends JpaRepository<Himno, Long> {
 
+    List<Himno> findByNumero(int numero);
+
+    List<Himno> findByTituloContainingIgnoreCase(String titulo);
+
+    List<Himno> findByLetraContainingIgnoreCase(String letra);
+
+    List<Himno> findByTipo(TipoContenido tipo);
+
     List<Himno> findByTipoOrderByNumeroAsc(TipoContenido tipo);
 
     // --- MÉTODO DE BÚSQUEDA CORREGIDO Y MEJORADO ---
